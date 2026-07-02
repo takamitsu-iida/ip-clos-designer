@@ -1,0 +1,9 @@
+﻿﻿接続元ラック,接続元機器,接続元ポート,接続先ラック,接続先機器,接続先ポート,ケーブル種別
+DC-Core,SP-POD1-01,Ethernet1/1,DC-Rack01,LF-POD1-01,Ethernet1/1,100G
+DC-Core,SP-POD1-01,Ethernet1/2,DC-Rack02,LF-POD1-02,Ethernet1/1,100G
+DC-Core,SP-POD1-01,Ethernet1/3,DC-Rack03,LF-POD1-03,Ethernet1/1,100G
+DC-Core,SP-POD1-01,Ethernet1/4,DC-Rack04,LF-POD1-04,Ethernet1/1,100G
+DC-Core,SP-POD1-02,Ethernet1/1,DC-Rack01,LF-POD1-01,Ethernet1/2,100G
+DC-Core,SP-POD1-02,Ethernet1/2,DC-Rack02,LF-POD1-02,Ethernet1/2,100G
+DC-Core,SP-POD1-02,Ethernet1/3,DC-Rack03,LF-POD1-03,Ethernet1/2,100G
+DC-Core,SP-POD1-02,Ethernet1/4,DC-Rack04,LF-POD1-04,Ethernet1/2,100G

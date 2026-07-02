@@ -1,0 +1,41 @@
+frr version 9.1
+frr defaults traditional
+hostname {{ hostname }}
+log syslog informational
+!
+{% for peer in peers %}
+interface {{ peer.interface }}
+ description to {{ peer.remote_hostname }} {{ peer.local_ip }}
+ ip address {{ peer.local_ip }}
+!
+{% endfor %}
+interface lo
+ ip address {{ loopback }}
+!
+router bgp {{ asn }}
+ bgp router-id {{ loopback_ip }}
+ no bgp ebgp-requires-policy
+ bgp bestpath as-path multipath-relax
+ !
+ neighbor FABRIC peer-group
+ neighbor FABRIC bfd
+ neighbor FABRIC timers 3 9
+ neighbor FABRIC advertisement-interval 0
+ !
+{% for peer in peers %}
+ neighbor {{ peer.remote_ip }} peer-group FABRIC
+ neighbor {{ peer.remote_ip }} remote-as {{ peer.remote_asn }}
+ neighbor {{ peer.remote_ip }} description {{ peer.remote_hostname }}
+{% endfor %}
+ !
+ address-family ipv4 unicast
+  network {{ loopback }}
+  neighbor FABRIC activate
+  neighbor FABRIC prefix-list PL-LOOPBACK-ONLY out
+ exit-address-family
+!
+ip prefix-list PL-LOOPBACK-ONLY seq 10 permit {{ loopback }}
+!
+line vty
+!
+end

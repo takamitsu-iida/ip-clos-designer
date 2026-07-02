@@ -1,0 +1,1134 @@
+iida-network-model:network-model:
+  physical-layer:
+    device:
+    - device-id: SS-01
+      device-name: スーパースパイン-01
+      device-type: switch
+      vendor: Cisco
+      model: Nexus 9516
+      os-version: NX-OS 10.3.2
+      location: DC1-Row1-Rack01
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier1->Tier2: SP-POD1-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:01:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier1->Tier2: SP-POD1-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:01:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/3
+        description: 'Tier1->Tier2: SP-POD2-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:01:00:01:03
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/4
+        description: 'Tier1->Tier2: SP-POD2-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:01:00:01:04
+        port-speed-gbps: 100
+    - device-id: SS-02
+      device-name: スーパースパイン-02
+      device-type: switch
+      vendor: Cisco
+      model: Nexus 9516
+      os-version: NX-OS 10.3.2
+      location: DC1-Row1-Rack02
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier1->Tier2: SP-POD1-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:02:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier1->Tier2: SP-POD1-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:02:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/3
+        description: 'Tier1->Tier2: SP-POD2-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:02:00:01:03
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/4
+        description: 'Tier1->Tier2: SP-POD2-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:11:02:00:01:04
+        port-speed-gbps: 100
+    - device-id: SP-POD1-01
+      device-name: スパイン-Pod1-01
+      device-type: switch
+      vendor: Arista
+      model: 7050CX3-32S
+      os-version: EOS 4.29.2F
+      location: DC1-Row2-Rack01
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier2->Tier1: SS-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:01:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier2->Tier1: SS-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:01:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet2/1
+        description: 'Tier2->Tier3: LF-POD1-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:01:00:02:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/2
+        description: 'Tier2->Tier3: LF-POD1-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:01:00:02:02
+        port-speed-gbps: 25
+    - device-id: SP-POD1-02
+      device-name: スパイン-Pod1-02
+      device-type: switch
+      vendor: Arista
+      model: 7050CX3-32S
+      os-version: EOS 4.29.2F
+      location: DC1-Row2-Rack02
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier2->Tier1: SS-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:02:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier2->Tier1: SS-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:02:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet2/1
+        description: 'Tier2->Tier3: LF-POD1-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:02:00:02:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/2
+        description: 'Tier2->Tier3: LF-POD1-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:21:02:00:02:02
+        port-speed-gbps: 25
+    - device-id: SP-POD2-01
+      device-name: スパイン-Pod2-01
+      device-type: switch
+      vendor: Arista
+      model: 7050CX3-32S
+      os-version: EOS 4.29.2F
+      location: DC1-Row3-Rack01
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier2->Tier1: SS-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:01:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier2->Tier1: SS-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:01:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet2/1
+        description: 'Tier2->Tier3: LF-POD2-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:01:00:02:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/2
+        description: 'Tier2->Tier3: LF-POD2-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:01:00:02:02
+        port-speed-gbps: 25
+    - device-id: SP-POD2-02
+      device-name: スパイン-Pod2-02
+      device-type: switch
+      vendor: Arista
+      model: 7050CX3-32S
+      os-version: EOS 4.29.2F
+      location: DC1-Row3-Rack02
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier2->Tier1: SS-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:02:00:01:01
+        port-speed-gbps: 100
+      - interface-id: Ethernet1/2
+        description: 'Tier2->Tier1: SS-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:02:00:01:02
+        port-speed-gbps: 100
+      - interface-id: Ethernet2/1
+        description: 'Tier2->Tier3: LF-POD2-01 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:02:00:02:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/2
+        description: 'Tier2->Tier3: LF-POD2-02 Downlink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:22:02:00:02:02
+        port-speed-gbps: 25
+    - device-id: LF-POD1-01
+      device-name: リーフ-Pod1-01
+      device-type: switch
+      vendor: Arista
+      model: 7050TX3-64
+      os-version: EOS 4.29.2F
+      location: DC1-Row4-Rack01
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier3->Tier2: SP-POD1-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:31:01:00:01:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet1/2
+        description: 'Tier3->Tier2: SP-POD1-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:31:01:00:01:02
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/1
+        description: 'サーバー接続: SRV-POD1-01'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:31:01:00:02:01
+        port-speed-gbps: 10
+    - device-id: LF-POD1-02
+      device-name: リーフ-Pod1-02
+      device-type: switch
+      vendor: Arista
+      model: 7050TX3-64
+      os-version: EOS 4.29.2F
+      location: DC1-Row4-Rack02
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier3->Tier2: SP-POD1-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:31:02:00:01:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet1/2
+        description: 'Tier3->Tier2: SP-POD1-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:31:02:00:01:02
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/1
+        description: 'サーバー接続: SRV-POD1-02'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:31:02:00:02:01
+        port-speed-gbps: 10
+    - device-id: LF-POD2-01
+      device-name: リーフ-Pod2-01
+      device-type: switch
+      vendor: Arista
+      model: 7050TX3-64
+      os-version: EOS 4.29.2F
+      location: DC1-Row5-Rack01
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier3->Tier2: SP-POD2-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:32:01:00:01:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet1/2
+        description: 'Tier3->Tier2: SP-POD2-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:32:01:00:01:02
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/1
+        description: 'サーバー接続: SRV-POD2-01'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:32:01:00:02:01
+        port-speed-gbps: 10
+    - device-id: LF-POD2-02
+      device-name: リーフ-Pod2-02
+      device-type: switch
+      vendor: Arista
+      model: 7050TX3-64
+      os-version: EOS 4.29.2F
+      location: DC1-Row5-Rack02
+      interface:
+      - interface-id: Loopback0
+        description: ループバック・インターフェース
+        port-type: other
+        port-speed-gbps: 0
+      - interface-id: Ethernet1/1
+        description: 'Tier3->Tier2: SP-POD2-01 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:32:02:00:01:01
+        port-speed-gbps: 25
+      - interface-id: Ethernet1/2
+        description: 'Tier3->Tier2: SP-POD2-02 Uplink'
+        port-type: ethernet-光
+        hardware-mac-address: 00:32:02:00:01:02
+        port-speed-gbps: 25
+      - interface-id: Ethernet2/1
+        description: 'サーバー接続: SRV-POD2-02'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:32:02:00:02:01
+        port-speed-gbps: 10
+    - device-id: SRV-POD1-01
+      device-name: サーバー-Pod1-Rack01
+      device-type: server
+      vendor: Dell
+      model: PowerEdge R750
+      os-version: Ubuntu Server 22.04 LTS
+      location: DC1-Row4-Rack01
+      interface:
+      - interface-id: eth0
+        description: '接続: LF-POD1-01 Ethernet2/1'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:41:01:00:00:01
+        port-speed-gbps: 10
+    - device-id: SRV-POD1-02
+      device-name: サーバー-Pod1-Rack02
+      device-type: server
+      vendor: Dell
+      model: PowerEdge R750
+      os-version: Ubuntu Server 22.04 LTS
+      location: DC1-Row4-Rack02
+      interface:
+      - interface-id: eth0
+        description: '接続: LF-POD1-02 Ethernet2/1'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:41:02:00:00:01
+        port-speed-gbps: 10
+    - device-id: SRV-POD2-01
+      device-name: サーバー-Pod2-Rack01
+      device-type: server
+      vendor: Dell
+      model: PowerEdge R750
+      os-version: Ubuntu Server 22.04 LTS
+      location: DC1-Row5-Rack01
+      interface:
+      - interface-id: eth0
+        description: '接続: LF-POD2-01 Ethernet2/1'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:42:01:00:00:01
+        port-speed-gbps: 10
+    - device-id: SRV-POD2-02
+      device-name: サーバー-Pod2-Rack02
+      device-type: server
+      vendor: Dell
+      model: PowerEdge R750
+      os-version: Ubuntu Server 22.04 LTS
+      location: DC1-Row5-Rack02
+      interface:
+      - interface-id: eth0
+        description: '接続: LF-POD2-02 Ethernet2/1'
+        port-type: ethernet-銅
+        hardware-mac-address: 00:42:02:00:00:01
+        port-speed-gbps: 10
+    physical-connection:
+    - connection-id: T1T2-SS01-SPPOD101
+      device1-id: SS-01
+      interface1-id: Ethernet1/1
+      device2-id: SP-POD1-01
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 10.0
+    - connection-id: T1T2-SS01-SPPOD102
+      device1-id: SS-01
+      interface1-id: Ethernet1/2
+      device2-id: SP-POD1-02
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 10.0
+    - connection-id: T1T2-SS01-SPPOD201
+      device1-id: SS-01
+      interface1-id: Ethernet1/3
+      device2-id: SP-POD2-01
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 15.0
+    - connection-id: T1T2-SS01-SPPOD202
+      device1-id: SS-01
+      interface1-id: Ethernet1/4
+      device2-id: SP-POD2-02
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 15.0
+    - connection-id: T1T2-SS02-SPPOD101
+      device1-id: SS-02
+      interface1-id: Ethernet1/1
+      device2-id: SP-POD1-01
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 10.0
+    - connection-id: T1T2-SS02-SPPOD102
+      device1-id: SS-02
+      interface1-id: Ethernet1/2
+      device2-id: SP-POD1-02
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 10.0
+    - connection-id: T1T2-SS02-SPPOD201
+      device1-id: SS-02
+      interface1-id: Ethernet1/3
+      device2-id: SP-POD2-01
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 15.0
+    - connection-id: T1T2-SS02-SPPOD202
+      device1-id: SS-02
+      interface1-id: Ethernet1/4
+      device2-id: SP-POD2-02
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 15.0
+    - connection-id: T2T3-SPPOD101-LFPOD101
+      device1-id: SP-POD1-01
+      interface1-id: Ethernet2/1
+      device2-id: LF-POD1-01
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD101-LFPOD102
+      device1-id: SP-POD1-01
+      interface1-id: Ethernet2/2
+      device2-id: LF-POD1-02
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD102-LFPOD101
+      device1-id: SP-POD1-02
+      interface1-id: Ethernet2/1
+      device2-id: LF-POD1-01
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD102-LFPOD102
+      device1-id: SP-POD1-02
+      interface1-id: Ethernet2/2
+      device2-id: LF-POD1-02
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD201-LFPOD201
+      device1-id: SP-POD2-01
+      interface1-id: Ethernet2/1
+      device2-id: LF-POD2-01
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD201-LFPOD202
+      device1-id: SP-POD2-01
+      interface1-id: Ethernet2/2
+      device2-id: LF-POD2-02
+      interface2-id: Ethernet1/1
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD202-LFPOD201
+      device1-id: SP-POD2-02
+      interface1-id: Ethernet2/1
+      device2-id: LF-POD2-01
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: T2T3-SPPOD202-LFPOD202
+      device1-id: SP-POD2-02
+      interface1-id: Ethernet2/2
+      device2-id: LF-POD2-02
+      interface2-id: Ethernet1/2
+      cable-type: OS2-SMF
+      length-meters: 3.0
+    - connection-id: SRV-LFPOD101-SRVPOD101
+      device1-id: LF-POD1-01
+      interface1-id: Ethernet2/1
+      device2-id: SRV-POD1-01
+      interface2-id: eth0
+      cable-type: Cat6A
+      length-meters: 2.0
+    - connection-id: SRV-LFPOD102-SRVPOD102
+      device1-id: LF-POD1-02
+      interface1-id: Ethernet2/1
+      device2-id: SRV-POD1-02
+      interface2-id: eth0
+      cable-type: Cat6A
+      length-meters: 2.0
+    - connection-id: SRV-LFPOD201-SRVPOD201
+      device1-id: LF-POD2-01
+      interface1-id: Ethernet2/1
+      device2-id: SRV-POD2-01
+      interface2-id: eth0
+      cable-type: Cat6A
+      length-meters: 2.0
+    - connection-id: SRV-LFPOD202-SRVPOD202
+      device1-id: LF-POD2-02
+      interface1-id: Ethernet2/1
+      device2-id: SRV-POD2-02
+      interface2-id: eth0
+      cable-type: Cat6A
+      length-meters: 2.0
+  layer2-layer:
+    layer2-interface-config:
+    - device-id: SS-01
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SS-01
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SS-01
+      interface-id: Ethernet1/3
+      l2-mode: layer3
+    - device-id: SS-01
+      interface-id: Ethernet1/4
+      l2-mode: layer3
+    - device-id: SS-02
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SS-02
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SS-02
+      interface-id: Ethernet1/3
+      l2-mode: layer3
+    - device-id: SS-02
+      interface-id: Ethernet1/4
+      l2-mode: layer3
+    - device-id: SP-POD1-01
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SP-POD1-01
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SP-POD1-01
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: SP-POD1-01
+      interface-id: Ethernet2/2
+      l2-mode: layer3
+    - device-id: SP-POD1-02
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SP-POD1-02
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SP-POD1-02
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: SP-POD1-02
+      interface-id: Ethernet2/2
+      l2-mode: layer3
+    - device-id: SP-POD2-01
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SP-POD2-01
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SP-POD2-01
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: SP-POD2-01
+      interface-id: Ethernet2/2
+      l2-mode: layer3
+    - device-id: SP-POD2-02
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: SP-POD2-02
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: SP-POD2-02
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: SP-POD2-02
+      interface-id: Ethernet2/2
+      l2-mode: layer3
+    - device-id: LF-POD1-01
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: LF-POD1-01
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: LF-POD1-01
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: LF-POD1-02
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: LF-POD1-02
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: LF-POD1-02
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: LF-POD2-01
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: LF-POD2-01
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: LF-POD2-01
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+    - device-id: LF-POD2-02
+      interface-id: Ethernet1/1
+      l2-mode: layer3
+    - device-id: LF-POD2-02
+      interface-id: Ethernet1/2
+      l2-mode: layer3
+    - device-id: LF-POD2-02
+      interface-id: Ethernet2/1
+      l2-mode: layer3
+  layer3-layer:
+    ip-subnet:
+    - subnet-id: T1T2-SS01-SPPOD101
+      prefix: 10.0.0.0/31
+      description: 'P2P Tier1-Tier2: SS-01 Eth1/1 <-> SP-POD1-01 Eth1/1'
+    - subnet-id: T1T2-SS01-SPPOD102
+      prefix: 10.0.0.2/31
+      description: 'P2P Tier1-Tier2: SS-01 Eth1/2 <-> SP-POD1-02 Eth1/1'
+    - subnet-id: T1T2-SS01-SPPOD201
+      prefix: 10.0.0.4/31
+      description: 'P2P Tier1-Tier2: SS-01 Eth1/3 <-> SP-POD2-01 Eth1/1'
+    - subnet-id: T1T2-SS01-SPPOD202
+      prefix: 10.0.0.6/31
+      description: 'P2P Tier1-Tier2: SS-01 Eth1/4 <-> SP-POD2-02 Eth1/1'
+    - subnet-id: T1T2-SS02-SPPOD101
+      prefix: 10.0.0.8/31
+      description: 'P2P Tier1-Tier2: SS-02 Eth1/1 <-> SP-POD1-01 Eth1/2'
+    - subnet-id: T1T2-SS02-SPPOD102
+      prefix: 10.0.0.10/31
+      description: 'P2P Tier1-Tier2: SS-02 Eth1/2 <-> SP-POD1-02 Eth1/2'
+    - subnet-id: T1T2-SS02-SPPOD201
+      prefix: 10.0.0.12/31
+      description: 'P2P Tier1-Tier2: SS-02 Eth1/3 <-> SP-POD2-01 Eth1/2'
+    - subnet-id: T1T2-SS02-SPPOD202
+      prefix: 10.0.0.14/31
+      description: 'P2P Tier1-Tier2: SS-02 Eth1/4 <-> SP-POD2-02 Eth1/2'
+    - subnet-id: T2T3-SPPOD101-LFPOD101
+      prefix: 10.1.0.0/31
+      description: 'P2P Tier2-Tier3: SP-POD1-01 Eth2/1 <-> LF-POD1-01 Eth1/1'
+    - subnet-id: T2T3-SPPOD101-LFPOD102
+      prefix: 10.1.0.2/31
+      description: 'P2P Tier2-Tier3: SP-POD1-01 Eth2/2 <-> LF-POD1-02 Eth1/1'
+    - subnet-id: T2T3-SPPOD102-LFPOD101
+      prefix: 10.1.0.4/31
+      description: 'P2P Tier2-Tier3: SP-POD1-02 Eth2/1 <-> LF-POD1-01 Eth1/2'
+    - subnet-id: T2T3-SPPOD102-LFPOD102
+      prefix: 10.1.0.6/31
+      description: 'P2P Tier2-Tier3: SP-POD1-02 Eth2/2 <-> LF-POD1-02 Eth1/2'
+    - subnet-id: T2T3-SPPOD201-LFPOD201
+      prefix: 10.1.0.8/31
+      description: 'P2P Tier2-Tier3: SP-POD2-01 Eth2/1 <-> LF-POD2-01 Eth1/1'
+    - subnet-id: T2T3-SPPOD201-LFPOD202
+      prefix: 10.1.0.10/31
+      description: 'P2P Tier2-Tier3: SP-POD2-01 Eth2/2 <-> LF-POD2-02 Eth1/1'
+    - subnet-id: T2T3-SPPOD202-LFPOD201
+      prefix: 10.1.0.12/31
+      description: 'P2P Tier2-Tier3: SP-POD2-02 Eth2/1 <-> LF-POD2-01 Eth1/2'
+    - subnet-id: T2T3-SPPOD202-LFPOD202
+      prefix: 10.1.0.14/31
+      description: 'P2P Tier2-Tier3: SP-POD2-02 Eth2/2 <-> LF-POD2-02 Eth1/2'
+    - subnet-id: LO-SS-01
+      prefix: 10.255.0.1/32
+      description: 'Loopback: SS-01'
+    - subnet-id: LO-SS-02
+      prefix: 10.255.0.2/32
+      description: 'Loopback: SS-02'
+    - subnet-id: LO-SP-POD1-01
+      prefix: 10.255.1.1/32
+      description: 'Loopback: SP-POD1-01'
+    - subnet-id: LO-SP-POD1-02
+      prefix: 10.255.1.2/32
+      description: 'Loopback: SP-POD1-02'
+    - subnet-id: LO-SP-POD2-01
+      prefix: 10.255.1.3/32
+      description: 'Loopback: SP-POD2-01'
+    - subnet-id: LO-SP-POD2-02
+      prefix: 10.255.1.4/32
+      description: 'Loopback: SP-POD2-02'
+    - subnet-id: LO-LF-POD1-01
+      prefix: 10.255.2.1/32
+      description: 'Loopback: LF-POD1-01'
+    - subnet-id: LO-LF-POD1-02
+      prefix: 10.255.2.2/32
+      description: 'Loopback: LF-POD1-02'
+    - subnet-id: LO-LF-POD2-01
+      prefix: 10.255.2.3/32
+      description: 'Loopback: LF-POD2-01'
+    - subnet-id: LO-LF-POD2-02
+      prefix: 10.255.2.4/32
+      description: 'Loopback: LF-POD2-02'
+    - subnet-id: SRV-SUBNET-POD1-01
+      prefix: 192.168.11.0/24
+      description: 'サーバーサブネット: Pod1-Rack01 (LF-POD1-01 Ethernet2/1)'
+    - subnet-id: SRV-SUBNET-POD1-02
+      prefix: 192.168.12.0/24
+      description: 'サーバーサブネット: Pod1-Rack02 (LF-POD1-02 Ethernet2/1)'
+    - subnet-id: SRV-SUBNET-POD2-01
+      prefix: 192.168.21.0/24
+      description: 'サーバーサブネット: Pod2-Rack01 (LF-POD2-01 Ethernet2/1)'
+    - subnet-id: SRV-SUBNET-POD2-02
+      prefix: 192.168.22.0/24
+      description: 'サーバーサブネット: Pod2-Rack02 (LF-POD2-02 Ethernet2/1)'
+    layer3-interface-config:
+    - device-id: SS-01
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.0.1
+        prefix-length: 32
+        associated-subnet-id: LO-SS-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-01
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.0
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-01
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.2
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-01
+      interface-id: Ethernet1/3
+      addresses:
+      - ip-address: 10.0.0.4
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-01
+      interface-id: Ethernet1/4
+      addresses:
+      - ip-address: 10.0.0.6
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-02
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.0.2
+        prefix-length: 32
+        associated-subnet-id: LO-SS-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-02
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.8
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-02
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.10
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-02
+      interface-id: Ethernet1/3
+      addresses:
+      - ip-address: 10.0.0.12
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SS-02
+      interface-id: Ethernet1/4
+      addresses:
+      - ip-address: 10.0.0.14
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-01
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.1.1
+        prefix-length: 32
+        associated-subnet-id: LO-SP-POD1-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-01
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.1
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-01
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.9
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-01
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 10.1.0.0
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD101-LFPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-01
+      interface-id: Ethernet2/2
+      addresses:
+      - ip-address: 10.1.0.2
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD101-LFPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-02
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.1.2
+        prefix-length: 32
+        associated-subnet-id: LO-SP-POD1-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-02
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.3
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-02
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.11
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-02
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 10.1.0.4
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD102-LFPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD1-02
+      interface-id: Ethernet2/2
+      addresses:
+      - ip-address: 10.1.0.6
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD102-LFPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-01
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.1.3
+        prefix-length: 32
+        associated-subnet-id: LO-SP-POD2-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-01
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.5
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-01
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.13
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-01
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 10.1.0.8
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD201-LFPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-01
+      interface-id: Ethernet2/2
+      addresses:
+      - ip-address: 10.1.0.10
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD201-LFPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-02
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.1.4
+        prefix-length: 32
+        associated-subnet-id: LO-SP-POD2-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-02
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.0.0.7
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS01-SPPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-02
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.0.0.15
+        prefix-length: 31
+        associated-subnet-id: T1T2-SS02-SPPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-02
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 10.1.0.12
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD202-LFPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: SP-POD2-02
+      interface-id: Ethernet2/2
+      addresses:
+      - ip-address: 10.1.0.14
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD202-LFPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-01
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.2.1
+        prefix-length: 32
+        associated-subnet-id: LO-LF-POD1-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-01
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.1.0.1
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD101-LFPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-01
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.1.0.5
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD102-LFPOD101
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-01
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 192.168.11.1
+        prefix-length: 24
+        associated-subnet-id: SRV-SUBNET-POD1-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-02
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.2.2
+        prefix-length: 32
+        associated-subnet-id: LO-LF-POD1-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-02
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.1.0.3
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD101-LFPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-02
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.1.0.7
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD102-LFPOD102
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD1-02
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 192.168.12.1
+        prefix-length: 24
+        associated-subnet-id: SRV-SUBNET-POD1-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-01
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.2.3
+        prefix-length: 32
+        associated-subnet-id: LO-LF-POD2-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-01
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.1.0.9
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD201-LFPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-01
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.1.0.13
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD202-LFPOD201
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-01
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 192.168.21.1
+        prefix-length: 24
+        associated-subnet-id: SRV-SUBNET-POD2-01
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-02
+      interface-id: Loopback0
+      addresses:
+      - ip-address: 10.255.2.4
+        prefix-length: 32
+        associated-subnet-id: LO-LF-POD2-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-02
+      interface-id: Ethernet1/1
+      addresses:
+      - ip-address: 10.1.0.11
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD201-LFPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-02
+      interface-id: Ethernet1/2
+      addresses:
+      - ip-address: 10.1.0.15
+        prefix-length: 31
+        associated-subnet-id: T2T3-SPPOD202-LFPOD202
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    - device-id: LF-POD2-02
+      interface-id: Ethernet2/1
+      addresses:
+      - ip-address: 192.168.22.1
+        prefix-length: 24
+        associated-subnet-id: SRV-SUBNET-POD2-02
+      ip-routing-enabled: true
+      ipv4-routing:
+        ospf-area: 0.0.0.0
+    host-config:
+    - device-id: SRV-POD1-01
+      primary-ip-address: 192.168.11.10
+      primary-prefix-length: 24
+      default-gateway: 192.168.11.1
+      associated-subnet-id: SRV-SUBNET-POD1-01
+    - device-id: SRV-POD1-02
+      primary-ip-address: 192.168.12.10
+      primary-prefix-length: 24
+      default-gateway: 192.168.12.1
+      associated-subnet-id: SRV-SUBNET-POD1-02
+    - device-id: SRV-POD2-01
+      primary-ip-address: 192.168.21.10
+      primary-prefix-length: 24
+      default-gateway: 192.168.21.1
+      associated-subnet-id: SRV-SUBNET-POD2-01
+    - device-id: SRV-POD2-02
+      primary-ip-address: 192.168.22.10
+      primary-prefix-length: 24
+      default-gateway: 192.168.22.1
+      associated-subnet-id: SRV-SUBNET-POD2-02

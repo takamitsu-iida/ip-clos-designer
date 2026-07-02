@@ -1,0 +1,176 @@
+"iida-network-model:network-model":
+  physical-layer:
+    device:
+      - device-id: RTR-CORE-01
+        device-name: 本社コア・ルータ-01
+        device-type: router
+        vendor: Cisco
+        model: ISR4000
+        os-version: IOS XE 17.6
+        location: CMD-Rack-01
+        interface:
+          - interface-id: GigabitEthernet0/0/0
+            description: Upstream to ISP
+            port-type: ethernet-銅
+            hardware-mac-address: "00:0A:1B:2C:3D:4E"
+            port-speed-gbps: 1
+          - interface-id: GigabitEthernet0/0/1
+            description: Link to Access Switch-01
+            port-type: ethernet-銅
+            hardware-mac-address: "00:0A:1B:2C:3D:4F"
+            port-speed-gbps: 1
+          - interface-id: GigabitEthernet0/0/2
+            description: Inter-VLAN Routing Interface
+            port-type: ethernet-銅
+            hardware-mac-address: "00:0A:1B:2C:3D:50"
+            port-speed-gbps: 1
+      - device-id: SW-ACC-01
+        device-name: 本社アクセス・スイッチ-01
+        device-type: switch
+        vendor: Cisco
+        model: WS-C2960X
+        os-version: IOS 15.2
+        location: USR-Rack-01
+        interface:
+          - interface-id: GigabitEthernet1/0/1
+            description: Uplink to Core Router
+            port-type: ethernet-銅
+            hardware-mac-address: "00:AA:BB:CC:DD:EE"
+            port-speed-gbps: 1
+          - interface-id: FastEthernet0/1
+            description: User Workstation Port
+            port-type: ethernet-銅
+            hardware-mac-address: "00:AA:BB:CC:DD:EF"
+            port-speed-gbps: 0
+          - interface-id: FastEthernet0/2
+            description: Server Port for WEB-SRV-01
+            port-type: ethernet-銅
+            hardware-mac-address: "00:AA:BB:CC:DD:F0"
+            port-speed-gbps: 0
+      - device-id: WEB-SRV-01
+        device-name: Webサーバー-01
+        device-type: server
+        vendor: HP
+        model: ProLiant DL380
+        os-version: Ubuntu Server 20.04
+        location: SRV-Rack-01
+        interface:
+          - interface-id: eth0
+            description: Primary Network Interface
+            port-type: ethernet-銅
+            hardware-mac-address: "00:11:22:33:44:55"
+            port-speed-gbps: 1
+    physical-connection:
+      - connection-id: RTR-SW-UPLINK
+        device1-id: RTR-CORE-01
+        interface1-id: GigabitEthernet0/0/1
+        device2-id: SW-ACC-01
+        interface2-id: GigabitEthernet1/0/1
+        cable-type: Cat6
+        length-meters: 5.2
+      - connection-id: SW-WEBSRV-CONN
+        device1-id: SW-ACC-01
+        interface1-id: FastEthernet0/2
+        device2-id: WEB-SRV-01
+        interface2-id: eth0
+        cable-type: Cat5e
+        length-meters: 2.1
+  layer2-layer:
+    vlan:
+      - vlan-id: 10
+        name: USERS_VLAN
+      - vlan-id: 20
+        name: SERVERS_VLAN
+      - vlan-id: 99
+        name: MANAGEMENT_VLAN
+    layer2-interface-config:
+      - device-id: RTR-CORE-01
+        interface-id: GigabitEthernet0/0/0
+        l2-mode: layer3
+      - device-id: RTR-CORE-01
+        interface-id: GigabitEthernet0/0/1
+        l2-mode: trunk
+        trunk-vlans:
+          - vlan-id: 10
+          - vlan-id: 20
+          - vlan-id: 99
+        native-vlan: 99
+      - device-id: SW-ACC-01
+        interface-id: GigabitEthernet1/0/1
+        l2-mode: trunk
+        trunk-vlans:
+          - vlan-id: 10
+          - vlan-id: 20
+          - vlan-id: 99
+        native-vlan: 99
+      - device-id: SW-ACC-01
+        interface-id: FastEthernet0/1
+        l2-mode: access
+        access-vlan: 10
+      - device-id: SW-ACC-01
+        interface-id: FastEthernet0/2
+        l2-mode: access
+        access-vlan: 20
+      - device-id: WEB-SRV-01
+        interface-id: eth0
+        l2-mode: access
+        access-vlan: 20
+  layer3-layer:
+    ip-subnet:
+      - subnet-id: SUBNET-USERS
+        prefix: 192.168.10.0/24
+        description: Users Network Subnet
+        associated-vlan-id: 10
+      - subnet-id: SUBNET-SERVERS
+        prefix: 192.168.20.0/24
+        description: Servers Network Subnet
+        associated-vlan-id: 20
+      - subnet-id: SUBNET-MGMT
+        prefix: 192.168.99.0/24
+        description: Management Network Subnet
+        associated-vlan-id: 99
+      - subnet-id: SUBNET-WAN-LINK
+        prefix: 203.0.113.0/30
+        description: WAN Link to ISP
+    layer3-interface-config:
+      - device-id: RTR-CORE-01
+        interface-id: GigabitEthernet0/0/0
+        addresses:
+          - ip-address: 203.0.113.1
+            prefix-length: 30
+            associated-subnet-id: SUBNET-WAN-LINK
+        ip-routing-enabled: true
+      - device-id: RTR-CORE-01
+        interface-id: GigabitEthernet0/0/2
+        addresses:
+          - ip-address: 192.168.10.1
+            prefix-length: 24
+            associated-subnet-id: SUBNET-USERS
+          - ip-address: 192.168.20.1
+            prefix-length: 24
+            associated-subnet-id: SUBNET-SERVERS
+          - ip-address: 192.168.99.1
+            prefix-length: 24
+            associated-subnet-id: SUBNET-MGMT
+        ip-routing-enabled: true
+        ipv4-routing:
+          ospf-area: "0.0.0.0"
+      # SW-ACC-01の管理VLANインターフェース (参考としてL3設定を含む)
+      - device-id: SW-ACC-01
+        interface-id: GigabitEthernet1/0/1 # ここでは物理インターフェースではなく、概念的なSVI (Switch Virtual Interface)を想定
+        addresses:
+          - ip-address: 192.168.99.10
+            prefix-length: 24
+            associated-subnet-id: SUBNET-MGMT
+        ip-routing-enabled: false # スイッチはルーティングしない
+    host-config:
+      - device-id: WEB-SRV-01
+        primary-ip-address: 192.168.20.100
+        primary-prefix-length: 24
+        default-gateway: 192.168.20.1
+        associated-subnet-id: SUBNET-SERVERS
+    static-route:
+      - device-id: RTR-CORE-01
+        destination-prefix: "0.0.0.0/0"
+        next-hop: 203.0.113.2
+        administrative-distance: 1

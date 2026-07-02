@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IP CLOS 設計ツール</title>
+  <link rel="stylesheet" href="style.css">
+
+  <!-- 3D: 3d-force-graph (WebGL / three.js) -->
+  <!-- three@0.166.x: 3d-force-graph@1.73.4 の peerDep 範囲 (^0.166.0) に合わせる -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.166.1/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/3d-force-graph@1.73.4/dist/3d-force-graph.min.js"></script>
+
+  <!-- 2D: Cytoscape.js + dagre レイアウト -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.2/cytoscape.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/dagre/0.8.5/dagre.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/cytoscape-dagre@2.5.0/cytoscape-dagre.js"></script>
+</head>
+<body>
+
+<!-- ツールバー -->
+<div id="toolbar">
+  <span class="toolbar-title">⚡ IP CLOS Designer</span>
+  <div class="sep"></div>
+
+  <!-- 2D 表示切替 -->
+  <label style="color:#9ab;font-size:11px">近傍:</label>
+  <select id="hop-select" title="近傍ホップ数" onchange="View2D.setHops(this.value)">
+    <option value="1" selected>1 hop</option>
+    <option value="2">2 hop</option>
+    <option value="3">3 hop</option>
+    <option value="99">全体</option>
+  </select>
+  <button id="btn-show-all" onclick="View2D.showAll()" title="2Dで全体表示">全体表示</button>
+  <div class="sep"></div>
+
+  <!-- 3D 回転制限 -->
+  <label style="color:#9ab;font-size:11px" title="チェック時はY軸回転のみ・解除で自由回転">
+    <input type="checkbox" id="chk-polar-lock" checked
+           onchange="View3D.setPolarLock(this.checked)"> Y軸固定
+  </label>
+  <div class="sep"></div>
+
+  <!-- 検索 -->
+  <div class="search-wrapper">
+    <input id="search-input" type="text" placeholder="ノード検索" class="search-input" autocomplete="off">
+    <ul id="search-suggestions"></ul>
+  </div>
+  <button id="btn-search">検索</button>
+  <div class="sep"></div>
+
+  <!-- 凡例 -->
+  <span style="font-size:11px;color:#9ab">
+    <span style="color:#e74c3c">■</span>T1
+    <span style="color:#2980b9;margin-left:6px">■</span>T2
+    <span style="color:#27ae60;margin-left:6px">■</span>T3
+    <span style="color:#7f8c8d;margin-left:6px">●</span>SRV
+  </span>
+</div>
+
+<!-- メインエリア -->
+<div id="main">
+
+  <!-- デザインパネル（左サイドバー） -->
+  <div id="design-panel">
+
+    <div class="dp-section">
+      <div class="dp-title">トポロジ構成</div>
+      <div class="dp-row">
+        <span class="dp-label">ティア数</span>
+        <label class="dp-radio"><input type="radio" name="tiers" value="2" checked> 2-tier</label>
+        <label class="dp-radio"><input type="radio" name="tiers" value="3"> 3-tier</label>
+      </div>
+      <div class="dp-row dp-3tier">
+        <label class="dp-label">Super Spine 数</label>
+        <input id="p-n-super-spine" type="number" min="1" max="8" value="2">
+      </div>
+      <div class="dp-row dp-3tier">
+        <label class="dp-label">Pod 数</label>
+        <input id="p-n-pods" type="number" min="1" max="16" value="2">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label">Spine 数/Pod</label>
+        <input id="p-n-spine" type="number" min="1" max="16" value="2">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label">Leaf 数/Pod</label>
+        <input id="p-n-leaf" type="number" min="1" max="32" value="4">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label">Server 数/Leaf</label>
+        <input id="p-n-server" type="number" min="0" max="16" value="0">
+      </div>
+    </div>
+
+    <div class="dp-section">
+      <div class="dp-title">IP アドレッシング</div>
+      <div class="dp-row">
+        <label class="dp-label">Loopback プレフィックス</label>
+        <input id="p-loopback-prefix" type="text" value="10.0.0.0/24">
+      </div>
+      <div class="dp-row" id="dp-row-p2p">
+        <label class="dp-label">P2P プレフィックス</label>
+        <input id="p-p2p-prefix" type="text" value="10.1.0.0/16">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label" title="RFC 5549: IPv6 link-local で eBGP ピアを確立し P2P アドレス不要">BGP Unnumbered</label>
+        <label class="dp-radio"><input type="checkbox" id="p-bgp-unnumbered"> 有効 (RFC&nbsp;5549)</label>
+      </div>
+    </div>
+
+    <div class="dp-section">
+      <div class="dp-title">BGP AS 番号</div>
+      <div class="dp-row dp-3tier">
+        <label class="dp-label">Super Spine ASN</label>
+        <input id="p-ss-asn" type="number" min="1" max="4294967295" value="65000">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label">Spine ASN 開始値</label>
+        <input id="p-spine-asn-base" type="number" min="1" max="4294967295" value="65100">
+      </div>
+      <div class="dp-row">
+        <label class="dp-label">Leaf ASN 開始値</label>
+        <input id="p-leaf-asn-base" type="number" min="1" max="4294967295" value="65200">
+      </div>
+    </div>
+
+    <button id="btn-generate" class="btn-generate">⚡ Generate</button>
+    <button id="btn-download-yaml" class="btn-download" disabled>📥 YAML ダウンロード</button>
+    <button id="btn-show-yaml"     class="btn-download" disabled>👁 YAML 表示</button>
+    <button id="btn-load-yaml" class="btn-download">📤 YAML 読込</button>
+    <button id="btn-download-config" class="btn-download" disabled>📋 FRR Config 生成</button>
+    <button id="btn-download-cabling" class="btn-download" disabled>🗆 配線リスト CSV</button>
+    <button id="btn-download-cml" class="btn-download" disabled>🖧 CML ラボ定義 DL</button>
+    <button id="btn-push-cml"     class="btn-download btn-cml-push" disabled>▶ CML へ Push</button>
+    <input type="file" id="file-load-yaml" accept=".yaml,.yml" style="display:none">
+
+  </div><!-- /#design-panel -->
+
+  <!-- 左: 3D ビューラッパー -->
+  <div id="pane-3d-wrapper">
+    <!-- 3d-force-graph のマウント先（ライブラリがこの中身をクリアするため、ボタンは入れない） -->
+    <div id="pane-3d"></div>
+    <!-- ボタン・ラベルのオーバーレイ（pane-3d の兄弟なので JS にクリアされない） -->
+    <div id="pane-3d-overlay">
+      <div id="pane-3d-label">3D Overview</div>
+      <button id="btn-reset-camera" onclick="View3D.resetCamera()" title="トポロジ全体が見える位置にカメラをリセット">🏠 全体表示</button>
+    </div>
+  </div>
+
+  <!-- リサイザー -->
+  <div id="resizer"></div>
+
+  <!-- 右: 2D エディタ -->
+  <div id="pane-2d">
+    <div id="pane-2d-label">2D Editor — ノードをクリックして近傍を表示</div>
+    <div id="cy-container"></div>
+
+    <!-- プロパティパネル -->
+    <div id="prop-panel">
+      <div id="prop-content">
+        <p class="prop-empty">3D または 2D でノード / エッジを選択してください</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ステータスバー -->
+<div id="statusbar">準備完了</div>
+
+<!-- トースト通知 -->
+<div id="toast"></div>
+
+<!-- CML Push モーダル -->
+<div id="cml-modal" class="cml-modal-backdrop">
+  <div class="cml-modal-box">
+    <div class="cml-modal-header">
+      <span>▶ CML へ Push</span>
+      <button id="btn-cml-modal-close" class="cml-modal-close">✕</button>
+    </div>
+    <div class="cml-modal-body">
+      <div class="cml-server-info" id="cml-server-info">
+        <!-- /api/cml-status の結果をここに表示 -->
+      </div>
+      <div class="cml-field-row">
+        <label class="cml-label">Lab Title</label>
+        <input id="cml-lab-title" type="text" class="cml-input" value="IP-CLOS-Lab">
+      </div>
+      <div class="cml-field-row">
+        <label class="cml-label">Push 後</label>
+        <label class="dp-radio" style="font-size:12px">
+          <input type="checkbox" id="cml-auto-start"> ラボを起動する
+        </label>
+      </div>
+      <div id="cml-status" class="cml-status"></div>
+      <div id="cml-result" class="cml-result" style="display:none">
+        <span class="cml-result-ok">✓ Push 成功</span>
+        <a id="cml-result-link" href="#" target="_blank" rel="noopener" class="cml-result-link"></a>
+      </div>
+    </div>
+    <div class="cml-modal-footer">
+      <button id="btn-cml-push-exec" class="btn-cml-exec">▶ Push する</button>
+      <button id="btn-cml-modal-cancel" class="btn-cml-cancel">キャンセル</button>
+    </div>
+  </div>
+</div>
+
+<!-- YAML 表示モーダル -->
+<div id="yaml-modal" class="yaml-modal-backdrop">
+  <div class="yaml-modal-box">
+    <div class="yaml-modal-header">
+      <span>YAML</span>
+      <div class="yaml-modal-actions">
+        <button id="btn-yaml-copy">📋 コピー</button>
+        <button id="btn-yaml-close">✕ 閉じる</button>
+      </div>
+    </div>
+    <pre id="yaml-modal-content" class="yaml-modal-content"></pre>
+  </div>
+</div>
+
+<!-- アプリ本体スクリプト -->
+<script src="utils.js"></script>
+<script src="sync.js"></script>
+<script src="view3d.js"></script>
+<script src="view2d.js"></script>
+<script src="design.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

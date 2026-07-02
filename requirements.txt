@@ -1,0 +1,11 @@
+# sudo apt update
+# sudo apt install graphviz
+
+lxml
+pyang
+pyyaml
+flask
+flask-cors
+gunicorn
+requests
+python-dotenv
